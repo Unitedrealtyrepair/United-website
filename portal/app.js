@@ -164,7 +164,8 @@ const TRADES = [
   "Drywall","Interior Doors / Trim / Millwork","Cabinets","Countertops","Tile",
   "Flooring","Painting","Finish Electrical / Fixtures","Finish Plumbing / Fixtures",
   "Finish HVAC / Registers","Appliances","Garage Doors","Driveway / Flatwork",
-  "Fencing","Landscaping / Irrigation","Final Cleaning","Punch List","Final Inspection"
+  "Fencing","Landscaping / Irrigation","Final Cleaning","Punch List","Final Inspection",
+  "Final Electrical Inspection","Final Plumbing Inspection","Final Mechanical Inspection","Final Building Inspection"
 ];
 
 const BUDGET_CATEGORIES = [
@@ -2098,6 +2099,7 @@ function render() {
     $("add-task-btn").classList.toggle("hidden", !isAdmin());
     renderCalendar();
     renderUpcoming();
+    renderScope();
   }
   if (activeTab === "Budget") { renderBudget(); renderPL(); }
   renderCostsPanel();
@@ -2524,19 +2526,125 @@ function taskStatus(t) {
   return "scheduled";
 }
 
+// Calendar label for a trade. Older "Final Inspection" entries get their
+// discipline from the notes so the calendar title reads Final ELECTRICAL etc.
+const FINAL_DISCIPLINES = [["electric", "ELECTRICAL"], ["plumb", "PLUMBING"], ["mechanical", "MECHANICAL"], ["hvac", "MECHANICAL"], ["building", "BUILDING"]];
+function displayTradeName(t) {
+  const trade = String(t.trade || "");
+  if (trade !== "Final Inspection") return trade;
+  const txt = [t.adminNote, t.notes, t.customerNote, t.subNote].filter(Boolean).join(" ").toLowerCase();
+  const hit = FINAL_DISCIPLINES.find(([k]) => txt.includes(k));
+  return hit ? "Final " + hit[1] + " Inspection" : trade;
+}
+
+// Scope = every budget line (status comes from its linked calendar trade if one
+// exists, otherwise from the line's own status) plus any calendar trade that is
+// not linked to a budget line.
+function scopeItems() {
+  const items = [];
+  for (const b of budget) {
+    const t = schedule.find((x) => x.budgetId === b.id);
+    if (t) {
+      items.push({ kind: "trade", ref: t, status: taskStatus(t), label: displayTradeName(t) });
+    } else {
+      items.push({
+        kind: "budget", ref: b, status: b.status || "not-started",
+        label: (b.section ? b.section + " — " : "") + (b.desc || "Item")
+      });
+    }
+  }
+  for (const t of schedule) {
+    if (t.budgetId && budget.some((b) => b.id === t.budgetId)) continue;
+    items.push({ kind: "trade", ref: t, status: taskStatus(t), label: displayTradeName(t) });
+  }
+  return items;
+}
+
+function renderScope() {
+  const wrap = $("scope-section");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  const items = scopeItems();
+  if (!items.length) return;
+  const done = items.filter((i) => i.status === "complete").length;
+
+  const head = document.createElement("div");
+  head.className = "scope-head";
+  head.textContent = "Scope checklist — " + done + " of " + items.length + " complete";
+  wrap.appendChild(head);
+
+  const hint = document.createElement("div");
+  hint.className = "scope-hint";
+  hint.textContent = "Every budget line is listed. Set its status here, or put it on the calendar to add dates and a crew.";
+  wrap.appendChild(hint);
+
+  for (const it of items) {
+    const row = document.createElement("div");
+    row.className = "scope-row";
+    const lab = document.createElement("div");
+    lab.className = "scope-label";
+    lab.textContent = it.label;
+    const sel = document.createElement("select");
+    sel.className = "scope-status";
+    const opts = it.kind === "budget"
+      ? [["not-started", "Not started"], ["scheduled", "Scheduled"], ["in-progress", "In progress"], ["complete", "Complete"]]
+      : [["scheduled", "Scheduled"], ["in-progress", "In progress"], ["complete", "Complete"]];
+    for (const [v, l] of opts) {
+      const o = document.createElement("option");
+      o.value = v;
+      o.textContent = l;
+      sel.appendChild(o);
+    }
+    sel.value = opts.some(([v]) => v === it.status) ? it.status : opts[0][0];
+    sel.disabled = !isAdmin();
+    sel.addEventListener("change", () => setScopeStatus(it, sel.value));
+    row.appendChild(lab);
+    row.appendChild(sel);
+    if (it.kind === "budget" && isAdmin()) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "scope-cal-btn";
+      btn.textContent = "Calendar";
+      btn.title = "Put this on the calendar";
+      btn.addEventListener("click", () => scopeToCalendar(it.ref.id));
+      row.appendChild(btn);
+    }
+    wrap.appendChild(row);
+  }
+}
+
+async function setScopeStatus(it, value) {
+  if (it.kind === "trade") {
+    it.ref.status = value;
+    await saveSchedule();
+  } else {
+    it.ref.status = value === "not-started" ? "" : value;
+    await saveBudget();
+  }
+  render();
+}
+
+function scopeToCalendar(budgetId) {
+  openTaskModal(null);
+  const sel = $("task-from-budget");
+  if (sel) sel.value = budgetId;
+  applyBudgetPrefill(budgetId);
+}
+
 function renderOverview() {
   renderPresence();
   const today = ymd(new Date());
 
-  // Progress
-  const total = schedule.length;
-  const done = schedule.filter((t) => taskStatus(t) === "complete").length;
+  // Progress (whole budget scope + unlinked calendar trades)
+  const scope = scopeItems();
+  const total = scope.length;
+  const done = scope.filter((i) => i.status === "complete").length;
   const pct = total ? Math.round((done / total) * 100) : 0;
   $("ov-progress-pct").textContent = pct + "%";
   $("ov-progress-fill").style.width = pct + "%";
   $("ov-progress-detail").textContent = total
-    ? done + " of " + total + " scheduled trades complete"
-    : "No trades scheduled yet";
+    ? done + " of " + total + (budget.length ? " budget & schedule items complete" : " scheduled trades complete")
+    : "No budget or trades yet";
 
   // Budget
   const bTotal = budget.reduce((s, b) => s + (Number(b.amount) || 0), 0);
@@ -2705,9 +2813,9 @@ function renderCalendar() {
         const st = taskStatus(t);
         const ev = document.createElement("div");
         ev.className = "cal-event" + (dStr !== t.start ? " continues" : "") + (st === "complete" ? " done" : "");
-        const label = t.trade + (t.sub ? " · " + subLabel(t.sub) : "");
+        const label = displayTradeName(t) + (t.sub ? " · " + subLabel(t.sub) : "");
         ev.textContent = label;
-        ev.title = t.trade + (t.sub ? " — " + subLabel(t.sub) : "") + adminTooltipNotes(t);
+        ev.title = displayTradeName(t) + (t.sub ? " — " + subLabel(t.sub) : "") + adminTooltipNotes(t);
         // Color-code by trade so each trade reads as its own band.
         const col = tradeColor(t.trade);
         if (st === "complete") {
@@ -2792,7 +2900,7 @@ function renderUpcoming() {
     const left = document.createElement("div");
     const trade = document.createElement("div");
     trade.className = "upcoming-trade";
-    trade.textContent = t.trade;
+    trade.textContent = displayTradeName(t);
     const dates = document.createElement("div");
     dates.className = "upcoming-dates";
     dates.textContent = fmtDate(t.start) + (t.end !== t.start ? " → " + fmtDate(t.end) : "");
@@ -2840,7 +2948,7 @@ function openTaskView(taskId) {
   const t = schedule.find((x) => x.id === taskId);
   if (!t) return;
   const st = taskStatus(t);
-  $("tv-trade").textContent = t.trade;
+  $("tv-trade").textContent = displayTradeName(t);
   $("tv-dates").textContent = "📅 " + fmtDate(t.start) + (t.end !== t.start ? " → " + fmtDate(t.end) : "");
   $("tv-sub").textContent = "👷 " + (t.sub ? subLabel(t.sub) : "Crew not assigned yet");
   const badge = $("tv-status");
@@ -2991,6 +3099,10 @@ async function saveTask() {
     subNote: $("task-note-sub").value.trim(),
     adminNote: $("task-note-admin").value.trim()
   };
+  // Linking to a budget line (chosen from the prefill dropdown) keeps the
+  // budget line and calendar trade as one scope item.
+  const fromB = $("task-from-budget") ? $("task-from-budget").value : "";
+  if (fromB) data.budgetId = fromB;
 
   if (editingTaskId) {
     const i = schedule.findIndex((x) => x.id === editingTaskId);
