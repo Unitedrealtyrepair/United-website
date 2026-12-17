@@ -3091,9 +3091,35 @@ function fillSubDropdown() {
   }
 }
 
+// Build the result row in JS when the cached index.html predates it, so a
+// stale page still gets the field instead of silently dropping it.
+function ensureTaskResultRow() {
+  let row = $("task-result-row");
+  if (row) return row;
+  const status = $("task-status");
+  if (!status) return null;
+  row = document.createElement("div");
+  row.id = "task-result-row";
+  row.className = "hidden";
+  const lab = document.createElement("label");
+  lab.textContent = "Inspection Result";
+  const sel = document.createElement("select");
+  sel.id = "task-result";
+  for (const [v, l] of [["", "Not inspected yet"], ["passed", "Passed"], ["corrections", "Corrections Required"]]) {
+    const o = document.createElement("option");
+    o.value = v;
+    o.textContent = l;
+    sel.appendChild(o);
+  }
+  row.appendChild(lab);
+  row.appendChild(sel);
+  status.insertAdjacentElement("afterend", row);
+  return row;
+}
+
 // The result dropdown only applies to inspection trades.
 function syncTaskResultRow() {
-  const row = $("task-result-row");
+  const row = ensureTaskResultRow();
   if (!row) return;
   row.classList.toggle("hidden", !isInspection($("task-trade").value));
 }
@@ -3112,6 +3138,7 @@ function openTaskModal(taskId) {
   $("task-start").value = t ? t.start : ymd(new Date());
   $("task-end").value = t ? t.end : ymd(new Date());
   $("task-status").value = t ? (t.status || taskStatus(t)) : "scheduled";
+  ensureTaskResultRow();
   if ($("task-result")) $("task-result").value = t ? (t.result || "") : "";
   syncTaskResultRow();
   $("task-trade").onchange = syncTaskResultRow;

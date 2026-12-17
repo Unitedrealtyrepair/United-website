@@ -1,4 +1,13 @@
-/* URR Portal v196 */
+/* URR Portal v197 */
+/* The modal is a flex column, so its fields shrank when the form ran taller
+   than the screen and the select text was clipped. Let the modal scroll
+   instead, and give every control room for a full line of text. */
+.modal > * { flex-shrink: 0; }
+.modal select, .modal input { min-height: 44px; line-height: 1.35; }
+@media (max-width: 720px) {
+  .modal select, .modal input, .modal textarea { min-height: 46px; line-height: 1.35; padding-left: 9px; padding-right: 9px; }
+  .modal label { font-size: 12.5px; }
+}
 /* ---------- Inspection result badges ---------- */
 .insp-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.6; vertical-align: middle; white-space: nowrap; }
 .insp-badge.passed { background: #116b3c; color: #fff; }
