@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>URR Project Portal</title>
-  <!-- URR Portal v195 -->
+  <!-- URR Portal v196 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=195" />
+  <link rel="stylesheet" href="styles.css?v=196" />
 </head>
 <body>
 
@@ -347,6 +347,14 @@
           <option value="in-progress">In Progress</option>
           <option value="complete">Complete</option>
         </select>
+        <div id="task-result-row" class="hidden">
+          <label>Inspection Result</label>
+          <select id="task-result">
+            <option value="">Not inspected yet</option>
+            <option value="passed">Passed</option>
+            <option value="corrections">Corrections Required</option>
+          </select>
+        </div>
         <label class="note-label customer">Note to Customer <span>— they'll see this</span></label>
         <input type="text" id="task-note-customer" placeholder="e.g. we'll be working in the kitchen this week" />
         <label class="note-label sub">Note to Sub <span>— they'll see this</span></label>
@@ -370,6 +378,7 @@
         <div class="tv-row" id="tv-dates"></div>
         <div class="tv-row" id="tv-sub"></div>
         <div class="tv-row"><span id="tv-status" class="status-badge scheduled">Scheduled</span></div>
+        <div class="tv-row hidden" id="tv-result-row"><span id="tv-result" class="insp-badge"></span></div>
         <div class="tv-row tv-note hidden" id="tv-note-row">
           <div class="tv-note-label">Note from United Realty Repair</div>
           <div id="tv-note-text"></div>
@@ -954,6 +963,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=195"></script>
+  <script src="app.js?v=196"></script>
 </body>
 </html>

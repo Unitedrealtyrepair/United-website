@@ -1,4 +1,9 @@
-/* URR Portal v195 */
+/* URR Portal v196 */
+/* ---------- Inspection result badges ---------- */
+.insp-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.6; vertical-align: middle; white-space: nowrap; }
+.insp-badge.passed { background: #116b3c; color: #fff; }
+.insp-badge.corrections { background: #b42318; color: #fff; }
+.cal-event.insp-corrections { outline: 2px solid #b42318; outline-offset: -2px; }
 /* ---------- Scope checklist (Schedule tab) ---------- */
 .scope-card { margin: 16px 0; padding: 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--card, #fff); }
 .scope-head { font-weight: 700; font-size: 15px; margin-bottom: 4px; }

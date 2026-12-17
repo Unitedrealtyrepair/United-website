@@ -2537,6 +2537,17 @@ function displayTradeName(t) {
   return hit ? "Final " + hit[1] + " Inspection" : trade;
 }
 
+// Inspections carry a pass/corrections result alongside their status.
+function isInspection(trade) { return /inspection/i.test(String(trade || "")); }
+function resultLabel(r) { return r === "passed" ? "Passed" : r === "corrections" ? "Corrections Required" : ""; }
+function resultMark(r) { return r === "passed" ? " ✓" : r === "corrections" ? " ⚠" : ""; }
+function resultBadge(r) {
+  const b = document.createElement("span");
+  b.className = "insp-badge " + r;
+  b.textContent = resultLabel(r);
+  return b;
+}
+
 // Scope = every budget line (status comes from its linked calendar trade if one
 // exists, otherwise from the line's own status) plus any calendar trade that is
 // not linked to a budget line.
@@ -2584,6 +2595,9 @@ function renderScope() {
     const lab = document.createElement("div");
     lab.className = "scope-label";
     lab.textContent = it.label;
+    if (it.kind === "trade" && isInspection(it.ref.trade) && it.ref.result) {
+      lab.appendChild(resultBadge(it.ref.result));
+    }
     const sel = document.createElement("select");
     sel.className = "scope-status";
     const opts = it.kind === "budget"
@@ -2813,9 +2827,12 @@ function renderCalendar() {
         const st = taskStatus(t);
         const ev = document.createElement("div");
         ev.className = "cal-event" + (dStr !== t.start ? " continues" : "") + (st === "complete" ? " done" : "");
-        const label = displayTradeName(t) + (t.sub ? " · " + subLabel(t.sub) : "");
+        const label = displayTradeName(t) + resultMark(t.result) + (t.sub ? " · " + subLabel(t.sub) : "");
         ev.textContent = label;
-        ev.title = displayTradeName(t) + (t.sub ? " — " + subLabel(t.sub) : "") + adminTooltipNotes(t);
+        ev.title = displayTradeName(t)
+          + (t.result ? " — " + resultLabel(t.result) : "")
+          + (t.sub ? " — " + subLabel(t.sub) : "") + adminTooltipNotes(t);
+        if (t.result === "corrections") ev.classList.add("insp-corrections");
         // Color-code by trade so each trade reads as its own band.
         const col = tradeColor(t.trade);
         if (st === "complete") {
@@ -2901,6 +2918,7 @@ function renderUpcoming() {
     const trade = document.createElement("div");
     trade.className = "upcoming-trade";
     trade.textContent = displayTradeName(t);
+    if (isInspection(t.trade) && t.result) trade.appendChild(resultBadge(t.result));
     const dates = document.createElement("div");
     dates.className = "upcoming-dates";
     dates.textContent = fmtDate(t.start) + (t.end !== t.start ? " → " + fmtDate(t.end) : "");
@@ -2954,6 +2972,16 @@ function openTaskView(taskId) {
   const badge = $("tv-status");
   badge.className = "status-badge " + st;
   badge.textContent = st === "in-progress" ? "In Progress" : st === "complete" ? "Complete" : "Scheduled";
+  const rrow = $("tv-result-row");
+  if (rrow) {
+    const showR = isInspection(t.trade) && !!t.result;
+    rrow.classList.toggle("hidden", !showR);
+    if (showR) {
+      const rb = $("tv-result");
+      rb.className = "insp-badge " + t.result;
+      rb.textContent = resultLabel(t.result);
+    }
+  }
   const mine = noteForCurrentUser(t);
   $("tv-note-row").classList.toggle("hidden", !mine);
   $("tv-note-text").textContent = mine;
@@ -3063,6 +3091,13 @@ function fillSubDropdown() {
   }
 }
 
+// The result dropdown only applies to inspection trades.
+function syncTaskResultRow() {
+  const row = $("task-result-row");
+  if (!row) return;
+  row.classList.toggle("hidden", !isInspection($("task-trade").value));
+}
+
 function openTaskModal(taskId) {
   editingTaskId = taskId || null;
   fillTradeDropdown($("task-trade"));
@@ -3077,6 +3112,9 @@ function openTaskModal(taskId) {
   $("task-start").value = t ? t.start : ymd(new Date());
   $("task-end").value = t ? t.end : ymd(new Date());
   $("task-status").value = t ? (t.status || taskStatus(t)) : "scheduled";
+  if ($("task-result")) $("task-result").value = t ? (t.result || "") : "";
+  syncTaskResultRow();
+  $("task-trade").onchange = syncTaskResultRow;
   $("task-note-customer").value = t ? (t.customerNote || "") : "";
   $("task-note-sub").value = t ? (t.subNote || "") : "";
   $("task-note-admin").value = t ? (t.adminNote || t.notes || "") : "";
@@ -3097,7 +3135,8 @@ async function saveTask() {
     status: $("task-status").value,
     customerNote: $("task-note-customer").value.trim(),
     subNote: $("task-note-sub").value.trim(),
-    adminNote: $("task-note-admin").value.trim()
+    adminNote: $("task-note-admin").value.trim(),
+    result: isInspection($("task-trade").value) && $("task-result") ? $("task-result").value : ""
   };
   // Linking to a budget line (chosen from the prefill dropdown) keeps the
   // budget line and calendar trade as one scope item.
