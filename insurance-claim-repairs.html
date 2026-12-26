@@ -477,6 +477,87 @@
       .who-card:first-child { border-top: none; }
     }
 
+  
+    /* ── SERVICES DROPDOWN ── */
+    .hdr-nav { align-items: stretch; }
+    .hdr-nav > a { display: inline-flex; align-items: center; transition: color .15s; }
+    .hdr-nav > a.is-current { color: #D71920; box-shadow: inset 0 -2px 0 #D71920; }
+    .nav-dd { position: relative; display: flex; align-items: center; align-self: stretch; margin: -32px 0; padding: 32px 0; }
+    .nav-dd-btn {
+      display: inline-flex; align-items: center; gap: 7px; height: 100%;
+      background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+      font-family: "Inter", Arial, sans-serif; font-size: 13px; font-weight: 500;
+      letter-spacing: .055em; text-transform: uppercase; color: #0D1B2A;
+      white-space: nowrap; transition: color .15s;
+    }
+    .nav-dd-btn:hover, .nav-dd.is-open .nav-dd-btn, .nav-dd-btn.is-current { color: #D71920; }
+    .nav-dd-btn.is-current { box-shadow: inset 0 -2px 0 #D71920; }
+    .nav-dd-btn:focus-visible { outline: 2px solid #0A2A4A; outline-offset: 6px; }
+    .nav-dd-chev { width: 10px; height: 6px; display: block; transition: transform .2s ease; }
+    .nav-dd.is-open .nav-dd-chev { transform: rotate(180deg); }
+    .nav-dd-menu {
+      position: absolute; top: calc(100% + 1px); left: -20px; width: 324px;
+      background: #fff; border: 1px solid #dce3ea; border-top: 3px solid #D71920;
+      box-shadow: 0 18px 40px rgba(13,27,42,.16);
+      padding: 8px 0 6px; z-index: 120;
+      opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+    }
+    .nav-dd.is-open .nav-dd-menu {
+      opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+      transition: opacity .18s ease, transform .18s ease, visibility 0s;
+    }
+    .hdr-nav .nav-dd-menu a {
+      display: block; padding: 11px 22px 12px 19px; border-left: 3px solid transparent;
+      text-transform: none; letter-spacing: 0; white-space: normal;
+      transition: background .15s, border-color .15s;
+    }
+    .hdr-nav .nav-dd-menu a:hover, .hdr-nav .nav-dd-menu a:focus-visible { background: #f4f7fa; border-left-color: #D71920; outline: none; }
+    .nav-dd-title {
+      display: block; font-family: "Barlow Condensed", sans-serif; font-size: 18px; font-weight: 700;
+      letter-spacing: .045em; text-transform: uppercase; color: #0A2A4A; line-height: 1.15; transition: color .15s;
+    }
+    .hdr-nav .nav-dd-menu a:hover .nav-dd-title, .hdr-nav .nav-dd-menu a:focus-visible .nav-dd-title { color: #D71920; }
+    .nav-dd-sub {
+      display: block; margin-top: 3px; font-family: "Inter", Arial, sans-serif; font-size: 12.5px; font-weight: 400;
+      letter-spacing: 0; text-transform: none; color: #56657a; line-height: 1.4;
+    }
+    .hdr-nav .nav-dd-menu a.is-active { background: #f4f7fa; border-left-color: #D71920; }
+    .hdr-nav .nav-dd-menu a.is-active .nav-dd-title { color: #D71920; }
+    .nav-dd-rule { height: 1px; background: #dce3ea; margin: 6px 22px 4px; }
+    .hdr-nav .nav-dd-menu a.nav-dd-all {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 22px 12px 19px; font-size: 12px; font-weight: 600; letter-spacing: .09em;
+      text-transform: uppercase; color: #0A2A4A;
+    }
+    .hdr-nav .nav-dd-menu a.nav-dd-all:hover { color: #D71920; }
+    .nav-dd-all span[aria-hidden] { color: #D71920; font-size: 15px; line-height: 1; }
+
+    /* Mobile Services accordion */
+    .mob-svc { border-bottom: 1px solid #dce3ea; }
+    .mob-svc-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      background: none; border: 0; padding: 14px 0; cursor: pointer; min-height: 48px;
+      font-family: "Inter", Arial, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: .05em;
+      text-transform: uppercase; color: #0D1B2A; text-align: left;
+    }
+    .mob-svc.is-open .mob-svc-btn, .mob-svc-btn.is-current { color: #D71920; }
+    .mob-svc-chev { width: 12px; height: 7px; transition: transform .2s ease; margin-right: 4px; }
+    .mob-svc.is-open .mob-svc-chev { transform: rotate(180deg); }
+    .mob-svc-list { display: none; margin: 0 0 12px 2px; padding: 2px 0 2px 16px; border-left: 2px solid #D71920; background: #f7f9fb; }
+    .mob-svc.is-open .mob-svc-list { display: block; }
+    .mob-nav .mob-svc-list a { padding: 14px 12px; min-height: 48px; font-size: 13px; letter-spacing: .045em; border-bottom: 1px solid #e3e9ef; }
+    .mob-nav .mob-svc-list a:last-child { border-bottom: 0; }
+    .mob-nav .mob-svc-list a.is-active { color: #D71920; font-weight: 600; }
+    .mob-nav .mob-svc-list a.mob-svc-all { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #0A2A4A; }
+    .mob-nav > a.is-current { color: #D71920; }
+    /* Keep the desktop nav + chevron from crowding the header on smaller laptops/tablets */
+    @media (min-width: 961px) and (max-width: 1100px) {
+      .hdr-nav { gap: 24px; margin-right: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-dd-menu, .nav-dd-chev, .mob-svc-chev { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -488,7 +569,29 @@
       <picture><source srcset="images/logo.webp" type="image/webp" /><img src="images/logo.png" alt="United Realty Repair" width="213" height="120" /></picture>
     </a>
     <nav class="hdr-nav">
-      <a href="/#services">Services</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-btn is-current" aria-expanded="false" aria-haspopup="true" aria-controls="svc-menu" id="svc-btn">Services <svg class="nav-dd-chev" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd-menu" id="svc-menu" role="menu" aria-labelledby="svc-btn">
+          <a href="remodeling.html" role="menuitem">
+            <span class="nav-dd-title">Home Remodeling &amp; Additions</span>
+            <span class="nav-dd-sub">Kitchens, baths, flooring &amp; more</span>
+          </a>
+          <a href="re-10-inspection-repairs.html" role="menuitem">
+            <span class="nav-dd-title">RE-10 Inspection Repairs</span>
+            <span class="nav-dd-sub">Buyer, seller &amp; agent repair lists</span>
+          </a>
+          <a href="property-management-repairs.html" role="menuitem">
+            <span class="nav-dd-title">Property Management Repairs</span>
+            <span class="nav-dd-sub">Turnovers, make-ready &amp; maintenance</span>
+          </a>
+          <a href="insurance-claim-repairs.html" role="menuitem" class="is-active" aria-current="page">
+            <span class="nav-dd-title">Insurance Claim Repairs</span>
+            <span class="nav-dd-sub">Storm, water &amp; restoration repairs</span>
+          </a>
+          <div class="nav-dd-rule" role="separator"></div>
+          <a href="/#services" role="menuitem" class="nav-dd-all">All Services Overview <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
       <a href="/#who">Who We Help</a>
       <a href="/#why">Why Us</a>
       <a href="/#about">About</a>
@@ -501,11 +604,16 @@
     </button>
   </div>
   <nav class="mob-nav" id="mn">
-    <a href="/#services" onclick="document.getElementById('mn').classList.remove('open')">Services</a>
-    <a href="re-10-inspection-repairs.html" onclick="document.getElementById('mn').classList.remove('open')">RE-10 Repairs</a>
-    <a href="insurance-claim-repairs.html" onclick="document.getElementById('mn').classList.remove('open')">Insurance Claims</a>
-    <a href="property-management-repairs.html" onclick="document.getElementById('mn').classList.remove('open')">Property Management</a>
-    <a href="remodeling.html" onclick="document.getElementById('mn').classList.remove('open')">Remodeling</a>
+    <div class="mob-svc is-open">
+      <button type="button" class="mob-svc-btn is-current" aria-expanded="true" aria-controls="mob-svc-list">Services <svg class="mob-svc-chev" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mob-svc-list" id="mob-svc-list">
+        <a href="remodeling.html" onclick="document.getElementById('mn').classList.remove('open')">Home Remodeling &amp; Additions</a>
+        <a href="re-10-inspection-repairs.html" onclick="document.getElementById('mn').classList.remove('open')">RE-10 Inspection Repairs</a>
+        <a href="property-management-repairs.html" onclick="document.getElementById('mn').classList.remove('open')">Property Management Repairs</a>
+        <a href="insurance-claim-repairs.html" onclick="document.getElementById('mn').classList.remove('open')" class="is-active" aria-current="page">Insurance Claim Repairs</a>
+        <a href="/#services" class="mob-svc-all" onclick="document.getElementById('mn').classList.remove('open')">All Services Overview</a>
+      </div>
+    </div>
     <a href="/#who" onclick="document.getElementById('mn').classList.remove('open')">Who We Help</a>
     <a href="/#why" onclick="document.getElementById('mn').classList.remove('open')">Why Us</a>
     <a href="/#about" onclick="document.getElementById('mn').classList.remove('open')">About</a>
@@ -1218,5 +1326,72 @@ if (pageForm) {
 }
 </script>
 
+<script>
+(function () {
+  var dd = document.querySelector('.nav-dd');
+  if (!dd) return;
+  var btn = dd.querySelector('.nav-dd-btn');
+  var menu = dd.querySelector('.nav-dd-menu');
+  var items = Array.prototype.slice.call(menu.querySelectorAll('a'));
+  var hoverTimer = null;
+  var hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  function isOpen() { return dd.classList.contains('is-open'); }
+  function open() { dd.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+  function close() { dd.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (isOpen() && btn.dataset.openedBy !== 'hover') { close(); }
+    else { open(); btn.dataset.openedBy = 'click'; }
+  });
+  dd.addEventListener('mouseenter', function () {
+    if (!hoverCapable.matches) return;
+    clearTimeout(hoverTimer);
+    if (!isOpen()) { open(); btn.dataset.openedBy = 'hover'; }
+  });
+  dd.addEventListener('mouseleave', function () {
+    if (!hoverCapable.matches) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(function () {
+      if (btn.dataset.openedBy === 'hover' && !dd.contains(document.activeElement)) close();
+    }, 160);
+  });
+  btn.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      open(); btn.dataset.openedBy = 'key';
+      (e.key === 'ArrowDown' ? items[0] : items[items.length - 1]).focus();
+    }
+  });
+  menu.addEventListener('keydown', function (e) {
+    var i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) {
+      var hadFocus = dd.contains(document.activeElement);
+      close();
+      if (hadFocus) btn.focus();
+    }
+  });
+  document.addEventListener('click', function (e) { if (isOpen() && !dd.contains(e.target)) close(); });
+  dd.addEventListener('focusout', function (e) {
+    if (isOpen() && e.relatedTarget && !dd.contains(e.relatedTarget)) close();
+  });
+
+  var mob = document.querySelector('.mob-svc');
+  if (mob) {
+    var mbtn = mob.querySelector('.mob-svc-btn');
+    mbtn.addEventListener('click', function () {
+      var o = mob.classList.toggle('is-open');
+      mbtn.setAttribute('aria-expanded', o ? 'true' : 'false');
+    });
+  }
+})();
+</script>
 </body>
 </html>
