@@ -199,8 +199,10 @@
     .svc-card {
       padding: 44px 28px 44px; text-align: center;
       border-right: 1px solid #dce3ea;
+      text-decoration: none; color: inherit; display: block;
     }
     .svc-card:last-child { border-right: none; }
+    a.svc-card:hover h3 { color: #D71920; }
     /* Icon circle: light gray filled, ~90px */
     .svc-ico {
       width: 90px; height: 90px; border-radius: 50%;
@@ -230,6 +232,8 @@
       padding: 36px 24px 36px; text-align: center;
       border-right: 1px solid #dce3ea;
     }
+    a.who-card { text-decoration: none; color: inherit; display: block; }
+    a.who-card:hover h3 { color: #D71920; }
     .who-card:last-child { border-right: none; }
     /* Icon: outline circle only, no fill */
     .who-ico {
@@ -319,9 +323,12 @@
     .ftr-bar {
       border-top: 1px solid rgba(255,255,255,.10);
       max-width: 1200px; margin: 0 auto; padding: 20px 32px;
-      display: flex; justify-content: space-between;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
       font-size: 12px; color: rgba(255,255,255,.3);
     }
+    .ftr-svc-links { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: center; }
+    .ftr-svc-links a { color: rgba(255,255,255,.45); text-decoration: none; }
+    .ftr-svc-links a:hover { color: #fff; }
 
     /* ── REVIEWS ── */
     .reviews {
@@ -371,7 +378,7 @@
       .ftr-left { padding-right: 0; }
       .ftr-divider { display: none; }
       .ftr-right { padding-left: 0; margin-top: 40px; }
-      .ftr-bar { flex-direction: column; gap: 6px; text-align: center; padding: 16px 24px; }
+      .ftr-bar { flex-direction: column; gap: 10px; text-align: center; padding: 16px 24px; }
     }
     @media (max-width: 540px) {
       .svc-grid { grid-template-columns: 1fr; }
@@ -406,6 +413,10 @@
   </div>
   <nav class="mob-nav" id="mn">
     <a href="#services" onclick="document.getElementById('mn').classList.remove('open')">Services</a>
+    <a href="re-10-inspection-repairs.html" onclick="document.getElementById('mn').classList.remove('open')">RE-10 Repairs</a>
+    <a href="insurance-claim-repairs.html" onclick="document.getElementById('mn').classList.remove('open')">Insurance Claims</a>
+    <a href="property-management-repairs.html" onclick="document.getElementById('mn').classList.remove('open')">Property Management</a>
+    <a href="remodeling.html" onclick="document.getElementById('mn').classList.remove('open')">Remodeling</a>
     <a href="#who" onclick="document.getElementById('mn').classList.remove('open')">Who We Help</a>
     <a href="#why" onclick="document.getElementById('mn').classList.remove('open')">Why Us</a>
     <a href="#about" onclick="document.getElementById('mn').classList.remove('open')">About</a>
@@ -437,37 +448,37 @@
   </div>
   <div class="svc-grid">
 
-    <div class="svc-card">
+    <a class="svc-card" href="re-10-inspection-repairs.html">
       <div class="svc-ico">
         <span>🔧</span>
       </div>
-      <h3>Repairs &amp; Maintenance</h3>
-      <p>From minor fixes to RE-10 inspection repairs, we keep properties in top shape.</p>
-    </div>
+      <h3>RE-10 Inspection Repairs</h3>
+      <p>Repair lists for buyers, sellers, and agents before closing across the Treasure Valley.</p>
+    </a>
 
-    <div class="svc-card">
+    <a class="svc-card" href="remodeling.html">
       <div class="svc-ico">
         <span>🔨</span>
       </div>
-      <h3>Renovations</h3>
+      <h3>Kitchen, Bath &amp; Remodeling</h3>
       <p>Kitchens, bathrooms, flooring, painting and more. We bring spaces to life.</p>
-    </div>
+    </a>
 
-    <div class="svc-card">
+    <a class="svc-card" href="insurance-claim-repairs.html">
       <div class="svc-ico">
         <span>📋</span>
       </div>
-      <h3>Project Management</h3>
-      <p>We coordinate every detail, keep timelines on track and deliver quality results.</p>
-    </div>
+      <h3>Insurance Claim Repairs</h3>
+      <p>Storm, water, wind, and restoration work from the adjuster scope through finish.</p>
+    </a>
 
-    <div class="svc-card">
+    <a class="svc-card" href="property-management-repairs.html">
       <div class="svc-ico">
         <span>🏠</span>
       </div>
-      <h3>Property Solutions</h3>
-      <p>Interior, exterior, and everything in between. No job too small, no project too big.</p>
-    </div>
+      <h3>Property Management Repairs</h3>
+      <p>Turnovers, make-ready work, and ongoing maintenance for managers and investors.</p>
+    </a>
 
   </div>
 </section>
@@ -480,37 +491,37 @@
   </div>
   <div class="who-grid">
 
-    <div class="who-card">
+    <a class="who-card" href="re-10-inspection-repairs.html">
       <div class="who-ico">
         <span>🤝</span>
       </div>
       <h3>Real Estate<br>Professionals</h3>
       <p>RE-10 inspection repairs and more.</p>
-    </div>
+    </a>
 
-    <div class="who-card">
+    <a class="who-card" href="property-management-repairs.html">
       <div class="who-ico">
         <span>🔑</span>
       </div>
       <h3>Property<br>Managers</h3>
       <p>Reliable support to keep properties moving.</p>
-    </div>
+    </a>
 
-    <div class="who-card">
+    <a class="who-card" href="insurance-claim-repairs.html">
       <div class="who-ico">
         <span>☂️</span>
       </div>
       <h3>Insurance<br>Professionals</h3>
       <p>Fast turnaround and clear communication.</p>
-    </div>
+    </a>
 
-    <div class="who-card">
+    <a class="who-card" href="remodeling.html">
       <div class="who-ico">
         <span>💰</span>
       </div>
       <h3>Investors &amp;<br>Homeowners</h3>
       <p>Quality work you can count on.</p>
-    </div>
+    </a>
 
   </div>
 </section>
@@ -653,6 +664,13 @@
   </div>
   <div class="ftr-bar">
     <span>&copy; 2026 United Realty Repair. All rights reserved.</span>
+    <span class="ftr-svc-links">
+      <a href="re-10-inspection-repairs.html">RE-10 Repairs</a>
+      <a href="insurance-claim-repairs.html">Insurance Claims</a>
+      <a href="property-management-repairs.html">Property Management</a>
+      <a href="remodeling.html">Remodeling</a>
+      <a href="work.html">Our Work</a>
+    </span>
     <span>Idaho&rsquo;s Reliable Repair Partner</span>
   </div>
 </footer>
