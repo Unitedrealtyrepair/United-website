@@ -15,12 +15,12 @@
   <meta property="og:title" content="Boise Property Management Repairs & Turnovers | United Realty Repair" />
   <meta property="og:description" content="Rental turnovers, make-ready repairs, and ongoing maintenance for property managers, landlords, and investors in Boise and the Treasure Valley." />
   <meta property="og:url" content="https://www.unitedrealtyrepair.com/property-management-repairs.html" />
-  <meta property="og:image" content="https://www.unitedrealtyrepair.com/images/work/meridian-ti-buildout.jpg" />
-  <meta property="og:image:alt" content="Meridian Idaho commercial tenant improvement interior buildout" />
+  <meta property="og:image" content="https://www.unitedrealtyrepair.com/images/og-kitchen.jpg" />
+  <meta property="og:image:alt" content="Renovated kitchen with white cabinets and island by United Realty Repair" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Boise Property Management Repairs & Turnovers | United Realty Repair" />
   <meta name="twitter:description" content="Rental turnovers, make-ready repairs, and ongoing maintenance for property managers, landlords, and investors in Boise and the Treasure Valley." />
-  <meta name="twitter:image" content="https://www.unitedrealtyrepair.com/images/work/meridian-ti-buildout.jpg" />
+  <meta name="twitter:image" content="https://www.unitedrealtyrepair.com/images/og-kitchen.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -112,7 +112,7 @@
           "name": "Do you work on multi-unit or commercial properties?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We handle multi-unit and commercial repairs, including tenant improvement work such as the Meridian commercial projects shown on our work page."
+            "text": "Yes. We handle multi-unit and commercial repairs for property managers, landlords, and investors across the Treasure Valley."
           }
         },
         {
@@ -174,30 +174,17 @@
       display: flex;
       align-items: stretch;
       overflow: hidden;
-      background: #fff;
-    }
-    .hero-img-wrap {
-      position: absolute;
-      top: 0; right: 0;
-      width: 62%;
-      height: 100%;
-      z-index: 0;
-    }
-    .hero-img-wrap img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
+      background: #0A2A4A;
     }
     .hero-text {
       position: relative;
       z-index: 1;
-      width: 42%;
-      background: #fff;
+      width: 54%;
+      background: #0A2A4A;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 60px 56px 60px 0;
+      padding: 60px 48px 60px 0;
       padding-left: max(32px, calc((100vw - 1200px) / 2 + 32px));
       min-height: 520px;
     }
@@ -207,21 +194,53 @@
       font-weight: 800;
       line-height: 1.0;
       text-transform: uppercase;
-      color: #0A2A4A;
+      color: #fff;
       letter-spacing: .01em;
     }
     .hero-rule { width: 50px; height: 4px; background: #D71920; margin: 20px 0 18px; flex-shrink: 0; }
     .hero-tagline {
       font-family: "Barlow Condensed", sans-serif;
       font-size: 22px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: .06em; color: #0D1B2A; margin-bottom: 12px;
+      letter-spacing: .06em; color: #fff; margin-bottom: 12px;
     }
-    .hero-copy { font-size: 15px; line-height: 1.75; color: #4a5f72; margin-bottom: 32px; }
+    .hero-copy { font-size: 15px; line-height: 1.75; color: rgba(255,255,255,.72); margin-bottom: 32px; }
     .hero-cta { align-self: flex-start; }
+    .hero-panel {
+      width: 46%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px max(32px, calc((100vw - 1200px) / 2 + 32px)) 48px 24px;
+      background: #0A2A4A;
+    }
+    .hero-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-top: 4px solid #D71920;
+      padding: 32px 28px 28px;
+    }
+    .hero-card h2 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #0A2A4A;
+      letter-spacing: .03em;
+      margin-bottom: 18px;
+    }
+    .hero-card ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .hero-card li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #3a4a5a;
+    }
+    .hero-card .why-check { margin-top: 2px; }
 
     .hdr-logo picture { display: block; }
-    .hero-img-wrap picture { display: block; width: 100%; height: 100%; }
-    .hero-img-wrap picture img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 
     /* ── SERVICES / SECTIONS ── */
     .services { background: #fff; padding: 72px 0 80px; }
@@ -418,8 +437,8 @@
       .hdr-nav, .hdr .btn-red { display: none; }
       .hdr-toggle { display: flex; }
       .hero { flex-direction: column; min-height: auto; }
-      .hero-img-wrap { position: relative; width: 100%; height: 260px; }
-      .hero-text { width: 100%; padding: 44px 24px; min-height: auto; }
+      .hero-text { width: 100%; padding: 44px 24px 20px; min-height: auto; }
+      .hero-panel { width: 100%; padding: 0 24px 44px; }
       .hero-h1 { font-size: 34px; }
       .svc-grid { grid-template-columns: 1fr 1fr; }
       .svc-card:nth-child(2) { border-right: none; }
@@ -484,9 +503,6 @@
 
 
 <section class="hero">
-  <div class="hero-img-wrap">
-    <picture><source srcset="images/work/meridian-ti-buildout.webp" type="image/webp" /><img src="images/work/meridian-ti-buildout.jpg" alt="Meridian Idaho commercial tenant improvement interior buildout" width="1400" height="1050" decoding="async" /></picture>
-  </div>
   <div class="hero-text">
     <h1 class="hero-h1">Boise Property Management<br>Repairs &amp; Turnovers</h1>
     <div class="hero-rule"></div>
@@ -494,6 +510,17 @@
     <p class="hero-copy">Property managers, landlords, and investors across the Treasure Valley use United Realty Repair for make-ready work, maintenance, and multi-unit repairs.</p>
     <a class="btn-red hero-cta" href="#estimate">Request Estimate</a>
   </div>
+  <aside class="hero-panel" aria-label="Property Support">
+    <div class="hero-card">
+      <h2>Property Support</h2>
+      <ul>
+        <li><span class="why-check"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Rental turnovers and make-ready repairs</span></li>
+        <li><span class="why-check"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ongoing maintenance for managers and landlords</span></li>
+        <li><span class="why-check"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Multi-unit and commercial repair support</span></li>
+        <li><span class="why-check"><svg viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>One team, clear updates, and photo progress</span></li>
+      </ul>
+    </div>
+  </aside>
 </section>
 
 <section class="about" id="overview">
@@ -504,7 +531,7 @@
     </div>
     <div class="about-body">
       <p>Property managers and investors need a contractor who can turn a unit, handle the repair list, and communicate without being chased. United Realty Repair works with property managers, landlords, and real estate investors across Boise and the Treasure Valley.</p>
-      <p>We handle rental turnovers, make-ready repairs, ongoing maintenance, and multi-unit and commercial repairs. Recent work on our project page includes Boise property repairs and upgrades, plus commercial tenant improvements in Meridian.</p>
+      <p>We handle rental turnovers, make-ready repairs, ongoing maintenance, and multi-unit and commercial repairs for property managers, landlords, and investors.</p>
       <p>Instead of juggling several subcontractors, you get one reliable team, clear communication, and photo updates as the work progresses.</p>
     </div>
   </div>
@@ -603,27 +630,9 @@
 <section class="photos" id="photos">
   <div class="sec-center">
     <div style="display:flex;justify-content:center;"><div class="eyebrow">Recent Work</div></div>
-    <h2 class="sec-h2">Project Photos</h2>
+    <h2 class="sec-h2">See Our Work</h2>
   </div>
-  <div class="photo-grid">
-      <figure>
-        <picture><source srcset="images/work/boise-repair-storage.webp" type="image/webp" /><img src="images/work/boise-repair-storage.jpg" alt="Boise Idaho garage storage rack property upgrade" width="1400" height="1050" loading="lazy" decoding="async" /></picture>
-        <figcaption>Garage storage upgrade, Boise</figcaption>
-      </figure>
-      <figure>
-        <picture><source srcset="images/work/boise-repair-fan.webp" type="image/webp" /><img src="images/work/boise-repair-fan.jpg" alt="Boise Idaho property repair ceiling fan installation" width="1050" height="1400" loading="lazy" decoding="async" /></picture>
-        <figcaption>Ceiling fan installation, Boise</figcaption>
-      </figure>
-      <figure>
-        <picture><source srcset="images/work/meridian-ti-salon.webp" type="image/webp" /><img src="images/work/meridian-ti-salon.jpg" alt="Meridian Idaho commercial tenant improvement salon suite" width="1050" height="1400" loading="lazy" decoding="async" /></picture>
-        <figcaption>Salon suite tenant improvement, Meridian</figcaption>
-      </figure>
-      <figure>
-        <picture><source srcset="images/work/meridian-ti-complete.webp" type="image/webp" /><img src="images/work/meridian-ti-complete.jpg" alt="Meridian Idaho completed commercial tenant improvement" width="1320" height="1266" loading="lazy" decoding="async" /></picture>
-        <figcaption>Completed commercial suite, Meridian</figcaption>
-      </figure>
-  </div>
-  <p class="photo-more"><a href="work.html">See more projects on Our Work</a></p>
+  <p class="photo-more"><a href="work.html">View recent projects on Our Work</a></p>
 </section>
 
 <section class="area" id="service-area">
@@ -643,7 +652,7 @@
   <div class="faq-in">
       <div class="faq-item"><h3>Do you handle rental turnovers?</h3><p>Yes. United Realty Repair completes rental turnovers and make-ready repairs for property managers, landlords, and investors in Boise and the Treasure Valley.</p></div>
       <div class="faq-item"><h3>Can you support ongoing maintenance?</h3><p>Yes. We provide ongoing maintenance and repair support so managers have one contractor for recurring property work.</p></div>
-      <div class="faq-item"><h3>Do you work on multi-unit or commercial properties?</h3><p>Yes. We handle multi-unit and commercial repairs, including tenant improvement work such as the Meridian commercial projects shown on our work page.</p></div>
+      <div class="faq-item"><h3>Do you work on multi-unit or commercial properties?</h3><p>Yes. We handle multi-unit and commercial repairs for property managers, landlords, and investors across the Treasure Valley.</p></div>
       <div class="faq-item"><h3>Will I get updates while the work is underway?</h3><p>Yes. We keep communication clear and provide photo updates so property managers can follow progress without being on site for every step.</p></div>
       <div class="faq-item"><h3>How do I request a property management estimate?</h3><p>Send the unit list or repair scope through the estimate form on this page, call 208-803-1372, or email info@unitedrealtyrepair.com.</p></div>
   </div>
