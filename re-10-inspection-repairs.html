@@ -43,16 +43,26 @@
           "addressCountry": "US"
         },
         "areaServed": [
-      { "@type": "City", "name": "Boise" },
-      { "@type": "City", "name": "Meridian" },
-      { "@type": "City", "name": "Eagle" },
-      { "@type": "City", "name": "Nampa" },
-      { "@type": "City", "name": "Caldwell" },
-      { "@type": "City", "name": "Kuna" },
-      { "@type": "City", "name": "Star" },
-      { "@type": "City", "name": "Garden City" },
-      { "@type": "AdministrativeArea", "name": "Treasure Valley, Idaho" }
-    ],
+          { "@type": "City", "name": "Boise" },
+          { "@type": "City", "name": "Meridian" },
+          { "@type": "City", "name": "Eagle" },
+          { "@type": "City", "name": "Nampa" },
+          { "@type": "City", "name": "Garden City" },
+          { "@type": "City", "name": "Caldwell" },
+          { "@type": "City", "name": "Kuna" },
+          { "@type": "City", "name": "Star" },
+          { "@type": "AdministrativeArea", "name": "Treasure Valley" }
+        ],
+        "knowsAbout": [
+          "General contracting",
+          "RE-10 inspection repairs",
+          "Property repairs and maintenance",
+          "Kitchen and bath remodels",
+          "Insurance claim repairs",
+          "Commercial tenant improvements",
+          "Rental turnovers"
+        ],
+        "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJITh-Mfq61WMReSaJmoh6568",
         "identifier": {
           "@type": "PropertyValue",
           "name": "Idaho Contractor Registration",
@@ -63,7 +73,11 @@
           "credentialCategory": "license",
           "name": "Idaho Contractor Registration",
           "identifier": "6271672"
-        }
+        },
+        "sameAs": [
+          "https://www.buildzoom.com/contractor/united-realty-repair",
+          "https://www.google.com/maps/place/?q=place_id:ChIJITh-Mfq61WMReSaJmoh6568"
+        ]
       },
       {
         "@type": "Service",
@@ -470,14 +484,14 @@
 <!-- HEADER -->
 <header class="hdr">
   <div class="hdr-in">
-    <a href="index.html" class="hdr-logo" aria-label="United Realty Repair">
+    <a href="/" class="hdr-logo" aria-label="United Realty Repair">
       <picture><source srcset="images/logo.webp" type="image/webp" /><img src="images/logo.png" alt="United Realty Repair" width="213" height="120" /></picture>
     </a>
     <nav class="hdr-nav">
-      <a href="index.html#services">Services</a>
-      <a href="index.html#who">Who We Help</a>
-      <a href="index.html#why">Why Us</a>
-      <a href="index.html#about">About</a>
+      <a href="/#services">Services</a>
+      <a href="/#who">Who We Help</a>
+      <a href="/#why">Why Us</a>
+      <a href="/#about">About</a>
       <a href="work.html">Our Work</a>
       <a href="javascript:void(0)" onclick="openModal()">Contact</a>
     </nav>
@@ -487,14 +501,14 @@
     </button>
   </div>
   <nav class="mob-nav" id="mn">
-    <a href="index.html#services" onclick="document.getElementById('mn').classList.remove('open')">Services</a>
+    <a href="/#services" onclick="document.getElementById('mn').classList.remove('open')">Services</a>
     <a href="re-10-inspection-repairs.html" onclick="document.getElementById('mn').classList.remove('open')">RE-10 Repairs</a>
     <a href="insurance-claim-repairs.html" onclick="document.getElementById('mn').classList.remove('open')">Insurance Claims</a>
     <a href="property-management-repairs.html" onclick="document.getElementById('mn').classList.remove('open')">Property Management</a>
     <a href="remodeling.html" onclick="document.getElementById('mn').classList.remove('open')">Remodeling</a>
-    <a href="index.html#who" onclick="document.getElementById('mn').classList.remove('open')">Who We Help</a>
-    <a href="index.html#why" onclick="document.getElementById('mn').classList.remove('open')">Why Us</a>
-    <a href="index.html#about" onclick="document.getElementById('mn').classList.remove('open')">About</a>
+    <a href="/#who" onclick="document.getElementById('mn').classList.remove('open')">Who We Help</a>
+    <a href="/#why" onclick="document.getElementById('mn').classList.remove('open')">Why Us</a>
+    <a href="/#about" onclick="document.getElementById('mn').classList.remove('open')">About</a>
     <a href="work.html" onclick="document.getElementById('mn').classList.remove('open')">Our Work</a>
     <a href="javascript:void(0)" onclick="document.getElementById('mn').classList.remove('open');openModal()">Contact</a>
     <a href="javascript:void(0)" class="btn-red" onclick="document.getElementById('mn').classList.remove('open');openModal()">Request Estimate</a>

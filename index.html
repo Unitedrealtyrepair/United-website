@@ -28,6 +28,7 @@
   {
     "@context": "https://schema.org",
     "@type": "GeneralContractor",
+    "@id": "https://www.unitedrealtyrepair.com/#business",
     "name": "United Realty Repair, LLC",
     "url": "https://www.unitedrealtyrepair.com/",
     "telephone": "+1-208-803-1372",
@@ -47,10 +48,11 @@
       { "@type": "City", "name": "Meridian" },
       { "@type": "City", "name": "Eagle" },
       { "@type": "City", "name": "Nampa" },
+      { "@type": "City", "name": "Garden City" },
       { "@type": "City", "name": "Caldwell" },
       { "@type": "City", "name": "Kuna" },
       { "@type": "City", "name": "Star" },
-      { "@type": "AdministrativeArea", "name": "Treasure Valley, Idaho" }
+      { "@type": "AdministrativeArea", "name": "Treasure Valley" }
     ],
     "knowsAbout": [
       "General contracting",
@@ -74,7 +76,8 @@
       "identifier": "6271672"
     },
     "sameAs": [
-      "https://www.buildzoom.com/contractor/united-realty-repair"
+      "https://www.buildzoom.com/contractor/united-realty-repair",
+      "https://www.google.com/maps/place/?q=place_id:ChIJITh-Mfq61WMReSaJmoh6568"
     ]
   }
   </script>
@@ -286,7 +289,7 @@
        Thin vertical white line divider.
        Right col: 3 rows — red circle icon + text.
     ── */
-    .ftr { background: #0A2A4A; }
+    .ftr { background: #0A2A4A; scroll-margin-top: 96px; }
     .ftr-main {
       max-width: 1200px; margin: 0 auto; padding: 0 32px;
       display: grid; grid-template-columns: 1fr 1px 1fr;
@@ -329,6 +332,97 @@
     .ftr-svc-links { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: center; }
     .ftr-svc-links a { color: rgba(255,255,255,.45); text-decoration: none; }
     .ftr-svc-links a:hover { color: #fff; }
+
+    /* ── AREAS WE SERVE ── */
+    .areas {
+      background: #F4F7FA;
+      padding: 72px 0 80px;
+      border-top: 1px solid #dce3ea;
+      border-bottom: 1px solid #dce3ea;
+      scroll-margin-top: 96px;
+    }
+    .areas-in { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .areas-sub {
+      font-size: 15px; line-height: 1.7; color: #5a6a7a;
+      margin: 14px auto 0; max-width: 760px;
+    }
+    .areas-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    }
+    .area-card {
+      background: #fff;
+      border: 1px solid #dce3ea;
+      border-top: 4px solid #0A2A4A;
+      padding: 28px 26px 26px;
+      box-shadow: 0 12px 28px rgba(13,27,42,.08);
+      display: flex; flex-direction: column;
+    }
+    .area-tag {
+      display: inline-block;
+      font-family: "Inter", sans-serif;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: #D71920; margin-bottom: 10px;
+    }
+    .area-card h3 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 28px; font-weight: 800; text-transform: uppercase;
+      color: #0A2A4A; letter-spacing: .02em; line-height: 1.05;
+      margin-bottom: 12px;
+    }
+    .area-card > p {
+      font-size: 14px; line-height: 1.7; color: #5a6a7a; margin-bottom: 16px;
+    }
+    .area-work {
+      background: #F4F7FA;
+      border-left: 3px solid #D71920;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .area-work-label {
+      display: block;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: #D71920; margin-bottom: 6px;
+    }
+    .area-card h3, .areas-bar-cities { text-transform: uppercase; }
+    .area-work p { font-size: 13px; line-height: 1.6; color: #3a4a5a; margin: 0; }
+    .area-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .area-pills a {
+      display: inline-block;
+      border: 1px solid #dce3ea;
+      background: #fff;
+      color: #0A2A4A;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: .04em;
+      text-decoration: none;
+      padding: 7px 12px;
+    }
+    .area-pills a:hover { border-color: #D71920; color: #D71920; }
+    .area-link {
+      margin-top: auto;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 15px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: #D71920; text-decoration: none;
+    }
+    .area-link:hover { color: #b5131a; }
+    .areas-bar {
+      margin-top: 28px;
+      background: #0A2A4A;
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+    .areas-bar-cities {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 18px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: #fff; margin-bottom: 8px;
+    }
+    .areas-bar p { font-size: 14px; line-height: 1.65; color: rgba(255,255,255,.7); margin: 0; }
 
     /* ── REVIEWS ── */
     .reviews {
@@ -379,6 +473,11 @@
       .ftr-divider { display: none; }
       .ftr-right { padding-left: 0; margin-top: 40px; }
       .ftr-bar { flex-direction: column; gap: 10px; text-align: center; padding: 16px 24px; }
+      .areas-in { padding: 0 24px; }
+      .areas-bar { grid-template-columns: 1fr; padding: 24px; }
+    }
+    @media (max-width: 700px) {
+      .areas-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 540px) {
       .svc-grid { grid-template-columns: 1fr; }
@@ -569,6 +668,88 @@
     <div class="about-body">
       <p>United Realty Repair is a full-service general contractor based in Boise, Idaho. We work alongside real estate professionals, property managers, insurance companies, investors, and homeowners to keep properties moving — on time, on budget, and done right. That includes RE-10 inspection repairs for agents preparing a home for sale.</p>
       <p>From a single repair to a full renovation, we&rsquo;re the reliable partner you can count on. We proudly serve Boise and the Treasure Valley with the expertise and communication that serious projects demand.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS WE SERVE -->
+<section class="areas" id="areas">
+  <div class="areas-in">
+    <div class="sec-center">
+      <div style="display:flex;justify-content:center;"><div class="eyebrow">Treasure Valley Coverage</div></div>
+      <h2 class="sec-h2">Areas We Serve Across the Treasure Valley</h2>
+      <p class="areas-sub">Based in Boise and licensed across Idaho (Contractor #6271672), our crews handle remodeling, RE&#8209;10 inspection repairs, property management maintenance, and insurance restoration across the valley.</p>
+    </div>
+    <div class="areas-grid">
+      <article class="area-card">
+        <span class="area-tag">Home Base</span>
+        <h3>Boise, ID</h3>
+        <p>Boise headquarters at 967 E Parkcenter Blvd serving the Bench, North End, East End, and West Boise with remodeling, inspection repairs, property maintenance, and insurance restoration.</p>
+        <div class="area-work">
+          <span class="area-work-label">Recent Work</span>
+          <p>Bath &amp; Shower Remodel · Property Repairs &amp; Upgrades · Insurance Claim Roof &amp; Flashing Restoration</p>
+        </div>
+        <div class="area-pills">
+          <a href="remodeling.html">Remodeling</a>
+          <a href="re-10-inspection-repairs.html">RE-10 Repairs</a>
+          <a href="property-management-repairs.html">Property Management</a>
+          <a href="insurance-claim-repairs.html">Insurance Claims</a>
+        </div>
+        <a class="area-link" href="work.html#boise">View Boise Projects →</a>
+      </article>
+      <article class="area-card">
+        <span class="area-tag">Residential &amp; Commercial</span>
+        <h3>Meridian, ID</h3>
+        <p>Homeowners, real estate teams, and commercial spaces in Meridian rely on one licensed crew for kitchen updates, inspection repairs, and property management work.</p>
+        <div class="area-work">
+          <span class="area-work-label">Recent Work</span>
+          <p>Custom Kitchen Island Updates · Commercial Tenant Improvements &amp; Salon Buildout</p>
+        </div>
+        <div class="area-pills">
+          <a href="remodeling.html">Remodeling</a>
+          <a href="re-10-inspection-repairs.html">RE-10 Repairs</a>
+          <a href="property-management-repairs.html">Property Management</a>
+        </div>
+        <a class="area-link" href="work.html#meridian">View Meridian Projects →</a>
+      </article>
+      <article class="area-card">
+        <span class="area-tag">Kitchens, Baths &amp; Finish Work</span>
+        <h3>Eagle, ID</h3>
+        <p>High-finish kitchen renovations in Eagle, including layout and cabinetry, lighting upgrades, and pre-closing repairs for homeowners and real estate teams.</p>
+        <div class="area-work">
+          <span class="area-work-label">Recent Work</span>
+          <p>Full Kitchen Remodel — Layout, Custom Cabinetry, Island &amp; Lighting Upgrade</p>
+        </div>
+        <div class="area-pills">
+          <a href="remodeling.html">Remodeling</a>
+          <a href="re-10-inspection-repairs.html">RE-10 Repairs</a>
+          <a href="insurance-claim-repairs.html">Insurance Claims</a>
+        </div>
+        <a class="area-link" href="work.html#eagle">View Eagle Projects →</a>
+      </article>
+      <article class="area-card">
+        <span class="area-tag">Caldwell · Kuna · Star</span>
+        <h3>Nampa &amp; Garden City</h3>
+        <p>Full-scope general contracting throughout Garden City, Nampa, Caldwell, Kuna, and Star for remodels, rental turnovers, inspection items, and restoration.</p>
+        <div class="area-work">
+          <span class="area-work-label">Full Treasure Valley Scope</span>
+          <p>Kitchen &amp; Bath Remodels · Rental Turnovers · RE-10 Inspection Items · Storm &amp; Water Restoration</p>
+        </div>
+        <div class="area-pills">
+          <a href="remodeling.html">Remodeling</a>
+          <a href="re-10-inspection-repairs.html">RE-10 Repairs</a>
+          <a href="property-management-repairs.html">Property Management</a>
+          <a href="insurance-claim-repairs.html">Insurance Claims</a>
+        </div>
+        <a class="area-link" href="work.html">Browse All Valley Projects →</a>
+      </article>
+    </div>
+    <div class="areas-bar">
+      <div>
+        <div class="areas-bar-cities">Boise · Meridian · Eagle · Nampa · Garden City · Caldwell · Kuna · Star</div>
+        <p>One licensed Idaho general contractor (#6271672) for repairs, remodels, turnovers, and restoration.</p>
+      </div>
+      <a class="btn-red" href="#contact">Request Estimate</a>
     </div>
   </div>
 </section>
