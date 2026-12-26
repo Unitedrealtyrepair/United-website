@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /portal/
+Disallow: /agent-portal/
+
+Sitemap: https://www.unitedrealtyrepair.com/sitemap.xml
