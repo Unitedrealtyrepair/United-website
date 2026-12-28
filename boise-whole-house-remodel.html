@@ -834,8 +834,8 @@
   <div class="wrap">
     <div class="sec-hdr-center">
       <div class="eyebrow">Same Camera Angle &bull; Full Uncropped Frame</div>
-      <h2 class="sec-h2">3-Stage Room Explorer: Before, Progress &amp; After</h2>
-      <p class="sec-sub">Pick any room below to drag the Before &harr; After slider or flip straight to the demo and rough-in progress shot taken from the exact same spot.</p>
+      <h2 class="sec-h2">3-Stage Room Explorer</h2>
+      <p class="sec-sub">Pick any room below to drag the comparison slider or flip straight to the progress shot taken from the exact same spot.</p>
     </div>
 
     <div class="room-tabs" id="roomTabs" role="tablist" aria-label="Select a remodeled room"></div>
@@ -850,7 +850,7 @@
           <button type="button" class="mode-btn active" data-mode="compare">Compare Slider</button>
           <button type="button" class="mode-btn" data-mode="before">Before</button>
           <button type="button" class="mode-btn" data-mode="progress">Progress</button>
-          <button type="button" class="mode-btn" data-mode="after">After</button>
+          <button type="button" class="mode-btn" data-mode="after">Complete</button>
         </div>
       </div>
 
@@ -865,9 +865,9 @@
           <svg viewBox="0 0 24 24" fill="none"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <span id="badgeBefore" class="stage-badge stage-badge-left">Before</span>
-        <span id="badgeAfter" class="stage-badge stage-badge-right">After</span>
-        <span id="badgeSingle" class="stage-single-badge">Progress</span>
-        <input id="stageRange" class="stage-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" />
+        <span id="badgeAfter" class="stage-badge stage-badge-right">Complete</span>
+        <span id="badgeSingle" class="stage-single-badge">2. Progress</span>
+        <input id="stageRange" class="stage-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and complete" />
       </div>
 
       <div class="filmstrip" id="filmstrip">
@@ -877,11 +877,11 @@
         </button>
         <button type="button" class="film-card" data-pick="progress">
           <div class="film-thumb"><img id="thumbProgress" src="media/v3/kitchen-progress.jpg" alt="Progress thumbnail" /></div>
-          <div class="film-meta"><span class="film-step">2. Demo / Progress</span><span class="film-tag" id="capProgress">Island &amp; cabinets going in</span></div>
+          <div class="film-meta"><span class="film-step">2. Progress</span><span class="film-tag" id="capProgress">Island &amp; cabinets going in</span></div>
         </button>
         <button type="button" class="film-card active" data-pick="after">
           <div class="film-thumb"><img id="thumbAfter" src="media/v3/kitchen-after.jpg" alt="After thumbnail" /></div>
-          <div class="film-meta"><span class="film-step">3. Finished After</span><span class="film-tag" id="capAfter">Move-in ready</span></div>
+          <div class="film-meta"><span class="film-step">3. Complete</span><span class="film-tag" id="capAfter">Move-in ready</span></div>
         </button>
       </div>
     </div>
@@ -1226,27 +1226,29 @@
     },
     {
       id: "den",
+      startsAtFraming: true,
       name: "Vaulted Den",
       fullTitle: "Vaulted Den Addition",
       floor: "Upper",
       desc: "Upper Floor Addition — Vaulted ceiling, bright windows, trim, and warm wood-look flooring.",
-      before: "media/v3/den-before.jpg",
+      before: "media/framing/front-living-framing-wide.jpg",
       progress: "media/v3/den-progress.jpg",
       after: "staged-2026-12-27/web/26-vaulted-den-after.jpg",
-      beforeTag: "Early shell",
+      beforeTag: "Framing stage",
       progressTag: "Texture & subfloor",
       afterTag: "Finished vaulted den (staged)"
     },
     {
       id: "master-bath",
+      startsAtFraming: true,
       name: "Master Bath",
       fullTitle: "Master Bath Suite",
       floor: "Upper",
       desc: "Upper Floor Addition — New primary bathroom with custom vanity, mirror, lighting, and clean tile work.",
-      before: "media/v3/master-bath-before.jpg",
+      before: "media/framing/back-bath-framing.jpg",
       progress: "media/v3/master-bath-progress.jpg",
       after: "staged-2026-12-27/web/06-master-bath-after.jpg",
-      beforeTag: "Early addition room",
+      beforeTag: "Framing stage",
       progressTag: "Pre-vanity finish prep",
       afterTag: "Finished master bath (staged)"
     },
@@ -1339,13 +1341,31 @@
       btn.setAttribute("aria-selected", i === activeIdx ? "true" : "false");
     });
 
+    var framing = !!r.startsAtFraming;
+    var beforeLabel = framing ? "Framing/Rough" : "Before";
+    var beforeStep = framing ? "1. Framing/Rough" : "1. Before";
+
     modeBtns.forEach(function (btn) {
       btn.classList.toggle("active", btn.dataset.mode === activeMode);
+      if (btn.dataset.mode === "before") btn.textContent = beforeLabel;
+      else if (btn.dataset.mode === "progress") btn.textContent = "Progress";
+      else if (btn.dataset.mode === "after") btn.textContent = "Complete";
     });
+
+    badgeBefore.textContent = beforeLabel;
+    badgeAfter.textContent = "Complete";
+    stageRange.setAttribute("aria-label", framing
+      ? "Drag to compare framing/rough and complete"
+      : "Drag to compare before and complete");
 
     filmCards.forEach(function (card) {
       var pick = card.dataset.pick;
       card.classList.toggle("active", activeMode === pick || (activeMode === "compare" && pick === "after"));
+      var step = card.querySelector(".film-step");
+      if (!step) return;
+      if (pick === "before") step.textContent = beforeStep;
+      else if (pick === "progress") step.textContent = "2. Progress";
+      else if (pick === "after") step.textContent = "3. Complete";
     });
 
     if (activeMode === "compare") {
@@ -1368,7 +1388,7 @@
       badgeBefore.style.display = "none";
       badgeAfter.style.display = "none";
       badgeSingle.style.display = "inline-block";
-      badgeSingle.textContent = activeMode === "before" ? "1. Before" : (activeMode === "progress" ? "2. Demo / Progress" : "3. Finished After");
+      badgeSingle.textContent = activeMode === "before" ? beforeStep : (activeMode === "progress" ? "2. Progress" : "3. Complete");
     }
   }
 
@@ -1395,7 +1415,7 @@
     card.innerHTML =
       '<div class="room-card-img">' +
         '<img src="' + r.after + '" alt="' + r.fullTitle + ' finished after remodel" loading="lazy" />' +
-        '<span class="room-card-pill">' + r.floor + ' Floor &bull; Before / Progress / After</span>' +
+        '<span class="room-card-pill">' + r.floor + ' Floor &bull; ' + (r.startsAtFraming ? "Framing/Rough / Progress / Complete" : "Before / Progress / Complete") + '</span>' +
       '</div>' +
       '<div class="room-card-body">' +
         '<h3 class="room-card-title">' + r.fullTitle + '</h3>' +
